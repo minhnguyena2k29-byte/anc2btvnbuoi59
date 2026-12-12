@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#62c6ff">
+<title>Anh Nâng Cao 2, Buổi 59: Argumentative Essay (Young vs Old)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2320;--paper:#fffdf5;--sun:#ffd83d;--sky:#62c6ff;--leaf:#3fbf5f;--berry:#ff5d73;--tang:#ff9a2e;--grape:#8d6bff;
+--head:"Baloo 2","Segoe UI",Tahoma,Arial,sans-serif;--body:"Nunito","Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:150px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.65 var(--body);background:#bfe9ff radial-gradient(rgba(255,255,255,.75) 3px,transparent 3.6px) 0 0/38px 38px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.3;margin:0}
+/* hero */
+.hero{position:relative;text-align:center;padding:22px 14px 54px;background:linear-gradient(#62c6ff,#c9efff);border-bottom:4px solid var(--ink);overflow:hidden}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-76px;height:108px;background:#86d957;border:4px solid var(--ink);border-radius:50% 50% 0 0}
+.hero-in{position:relative;z-index:1;max-width:900px;margin:0 auto}
+.eyebrow{display:inline-block;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:1px 16px;font:700 16px var(--head);margin:0;transform:rotate(-2deg)}
+.hero h1{font-size:40px;font-weight:800;color:#fff;text-shadow:3px 3px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);margin:10px 0 0}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:30;background:#fff3b8;border-bottom:4px solid var(--ink);padding:7px 10px}
+.bar-row{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+.nav,.chips{display:flex;gap:5px;flex-wrap:wrap}
+.nav a,.chip{font:700 13.5px/1.35 var(--head);color:var(--ink);text-decoration:none;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.nav a{background:var(--sky)}
+.nav a:hover{background:var(--berry);color:#fff}
+button.chip{cursor:pointer}
+.track{max-width:900px;margin:6px auto 0;height:13px;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--leaf);transition:width .3s}
+.plabel{max-width:900px;margin:2px auto 0;font:700 13px var(--head);text-align:right}
+/* cards */
+.wrap{max-width:900px;margin:0 auto;padding:24px 12px 150px}
+.card{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 6px 0 rgba(43,35,32,.22);padding:15px 17px;margin:0 0 18px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{margin:0 0 9px}
+.card ul,.card ol{margin:4px 0 9px;padding-left:22px}
+.card li{margin-bottom:4px}
+.step{display:flex;align-items:center;gap:12px;margin:34px 0 13px;background:var(--c,#ff9a2e);border:3px solid var(--ink);border-radius:20px;padding:7px 14px;box-shadow:4px 5px 0 rgba(43,35,32,.25)}
+.step b{flex:none;background:#fff;border:3px solid var(--ink);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font:800 21px var(--head)}
+.step h2{font-size:22px;color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.say{margin:0 0 14px}
+.say div{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:7px 13px;font-weight:700;font-size:15px}
+.prompt{background:#fff8cc}
+.prompt .big{font-size:18px;font-weight:700}
+.tag{display:inline-block;background:var(--berry);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 12px;font:700 13px var(--head);margin-bottom:6px}
+.namebox label{font:700 19px var(--head);display:block;margin-bottom:6px}
+.namebox .msg{display:none;color:#c0182f;font-weight:800;margin-top:6px}
+.namebox.err input{border-color:#e5383b;background:#ffe9e9}
+.namebox.err .msg{display:block}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:13px;padding:8px 12px}
+textarea{resize:vertical;min-height:70px;line-height:1.6}
+input:focus,textarea:focus{outline:4px solid var(--sun);outline-offset:0}
+input:disabled,textarea:disabled{background:#eceae4;color:#222;-webkit-text-fill-color:#222;opacity:1}
+/* keywords */
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kw{font:700 16px var(--body);color:var(--ink);background:#fff;border:2px dashed #8a807a;border-radius:10px;padding:3px 10px;cursor:pointer}
+.kw.sel{background:#fff08a;border:2px solid var(--ink)}
+.kw.ok{background:#c9f5d2;border:2px solid #178a3a}
+.kw.bad{background:#ffd9de;border:2px solid #c0182f;text-decoration:line-through}
+.kw.miss{background:#fff;border:3px dashed var(--tang)}
+.kw:disabled{cursor:default;color:var(--ink)}
+.explain{display:none;margin-top:12px}
+.explain.show{display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mini-card{border:3px solid var(--ink);border-radius:16px;padding:9px 12px;background:var(--bg,#fff);min-width:0}
+.mini-card h4{font-size:17px;margin-bottom:4px}
+.mini-card p{font-size:14.5px}
+.tbl{overflow-x:auto;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+th,td{border:2px solid var(--ink);padding:5px 9px;text-align:left;vertical-align:top}
+th{background:var(--sun);font-family:var(--head)}
+.eg{background:#e9f7ff;border:3px dashed var(--ink);border-radius:15px;padding:9px 13px;margin:0 0 11px;font-size:15px}
+details{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:7px 12px;margin:10px 0 0;font-size:15px}
+summary{cursor:pointer;font:700 15.5px var(--head)}
+.side{border:3px solid var(--ink);border-radius:18px;padding:12px;background:var(--bg);min-width:0}
+.side h3{font-size:18px}
+.side label{display:block;font-weight:800;font-size:14px;margin:9px 0 3px}
+.side textarea{min-height:62px;font-size:15px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.choices label,.checks label{display:flex;gap:8px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:700;cursor:pointer}
+.choices input,.checks input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:#178a3a}
+.checks{display:grid;gap:8px}
+.say-btn{font:700 12px var(--head);background:var(--sky);border:2px solid var(--ink);border-radius:999px;padding:0 9px;cursor:pointer;margin-left:5px}
+.phr{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:1px 9px;margin:2px 3px 2px 0;font-weight:700;font-size:14.5px}
+/* essay */
+.para{border-left:12px solid var(--c)}
+.para .job{font-weight:800;font-size:14.5px;background:#fff;border:2px dashed var(--ink);border-radius:11px;padding:5px 10px}
+.para .frames{font-size:14.5px;font-style:italic}
+textarea.essay{min-height:170px;font-size:17px;line-height:32px;padding:5px 13px;resize:none;overflow:hidden;background:#fffef8 repeating-linear-gradient(transparent 0 31px,#bfe3ff 31px 32px) 0 5px;background-attachment:local}
+textarea.essay:disabled{background-color:#f3f1ea}
+.pc{font-weight:800;font-size:14px;text-align:right;margin-top:4px}
+.pc.ok{color:#127a32}.pc.low{color:#a65300}
+.total{border-color:var(--ink);background:#fff}
+.total .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
+.total b{font:800 24px var(--head)}
+.wtrack{height:19px;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#eee}
+.wfill{height:100%;width:0;background:var(--tang);transition:width .2s}
+.total.good .wfill{background:var(--leaf)}
+.total.high .wfill{background:var(--berry)}
+.recap{font-size:14.5px;white-space:pre-line}
+.card.pass::after,.card.fail::after{position:absolute;right:12px;top:-15px;border:3px solid var(--ink);border-radius:999px;padding:0 13px;font:800 14px var(--head);color:#fff}
+.card.pass::after{content:"ĐẠT SỐ TỪ";background:#178a3a}
+.card.fail::after{content:"CHƯA ĐẠT";background:#d52f45}
+.mark{background:rgba(255,154,46,.3);text-decoration:underline 2px #b45f00;text-underline-offset:3px;cursor:pointer}
+.vchip{display:inline-flex;align-items:center;gap:3px;background:#fff08a;border:3px solid var(--ink);border-radius:12px;padding:1px 4px 1px 10px;margin:0 7px 7px 0}
+.vx{border:0;background:none;color:#c0182f;font-size:20px;font-weight:800;cursor:pointer}
+/* score, footer, popups */
+.score{display:none;background:#fff8cc}
+.score .big{font:800 40px var(--head)}
+.btn{font:800 18px var(--head);color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);padding:6px 26px;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:#fff}
+.btn.small{font-size:15px;padding:3px 16px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#86d957;border-top:4px solid var(--ink);padding:9px 12px 12px;display:flex;justify-content:center}
+.status{display:none;position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:45;width:max-content;max-width:92vw;background:#fff;border:3px solid var(--ink);border-radius:13px;padding:7px 13px;font-weight:800;font-size:13.5px}
+.status.good{background:#c9f5d2}.status.badc{background:#ffd9de}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:60;width:max-content;max-width:92vw;background:var(--ink);color:#fff;border-radius:13px;padding:8px 16px;font-weight:700;font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:.97}
+.hl{display:none;position:absolute;z-index:70;font:800 15px var(--head);background:var(--sun);border:3px solid var(--ink);border-radius:12px;padding:4px 13px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;z-index:80;background:rgba(30,30,60,.65);align-items:center;justify-content:center;padding:18px}
+.mbox{background:var(--paper);border:4px solid var(--ink);border-radius:22px;max-width:460px;width:100%;padding:19px}
+.mlist{max-height:200px;overflow:auto;background:#fff08a;border:3px solid var(--ink);border-radius:13px;padding:8px 13px;margin:9px 0;font-size:14.5px}
+.mact{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.dw{border-bottom:2px dotted #1673c7;cursor:help}
+.dw:hover,.dw.on{background:#d5eeff}
+.dtip{display:none;position:fixed;z-index:90;width:min(330px,92vw);background:#fff;border:3px solid var(--ink);border-radius:15px;box-shadow:4px 5px 0 rgba(43,35,32,.3);padding:10px 12px;font-size:14px;line-height:1.5}
+.dtip .dh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dtip .w{font:800 20px var(--head)}
+.dtip .i{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode",Arial,sans-serif;color:#555}
+.ipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode",Arial,sans-serif;color:#555;white-space:nowrap}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.hero h1{font-size:30px}.nav{display:none}html{scroll-padding-top:120px}.card{padding:13px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="hero-in">
+<p class="eyebrow">Anh Nâng Cao 2 · Buổi 59 · BTVN Writing</p>
+<h1>Young or Old: Who Succeeds?</h1>
+</div>
+</header>
+
+<div class="bar">
+<div class="bar-row">
+<nav class="nav" aria-label="Chuyển bước">
+<a href="#s1">1. Từ khóa</a><a href="#s2">2. Paraphrase</a><a href="#s3">3. Ý tưởng</a><a href="#s4">4. Ý kiến</a><a href="#s5">5. Từ vựng</a><a href="#s6">6. Viết bài</a>
+</nav>
+<div class="chips">
+<span class="chip">Lần làm <b id="att">1</b> (nộp <b id="nsub">0</b>)</span>
+<span class="chip">Thời gian <b id="timer">00:00</b></span>
+<span class="chip">Rời trang <b id="sw">0</b></span>
+<span class="chip" id="savechip">Đã lưu <b id="saved">--:--</b></span>
+<button type="button" class="chip" id="snd">Âm thanh: Bật</button>
+</div>
+</div>
+<div class="track"><div class="fill" id="fill"></div></div>
+<div class="plabel" id="plabel">Chưa viết gì</div>
+</div>
+
+<main class="wrap" id="exam">
+<noscript><div class="card">Trang này cần bật JavaScript để làm bài.</div></noscript>
+
+<section class="card">
+<h3>Đọc nhanh trước khi làm</h3>
+<ul>
+<li>Làm lần lượt <b>Bước 1 → 7</b>. Bài cuối là một <b>bài văn 4 đoạn, 200–250 từ</b>.</li>
+<li>Web chỉ kiểm tra <b>số từ</b> (mỗi đoạn ít nhất 20 từ). Nội dung và ngữ pháp chị sẽ đọc và nhận xét.</li>
+<li>Bài tự lưu trên máy. Chị nhận được <b>thời gian làm bài</b> và <b>số lần em rời trang</b>.</li>
+<li>Từ <b>gạch chấm xanh</b>: rê chuột (hoặc chạm) để xem nghĩa. Gặp từ khó khác, em <b>bôi đen</b> rồi bấm "Gạch chân từ này".</li>
+</ul>
+</section>
+
+<section class="card namebox" id="namebox">
+<label for="name">Họ và tên học sinh *</label>
+<input type="text" id="name" autocomplete="name" placeholder="Nhập họ tên đầy đủ (các lần làm lại ghi giống nhau nha)">
+<div class="msg">Em quên ghi tên rồi nè, ghi tên rồi nộp bài nha.</div>
+</section>
+
+<section class="card prompt vz" id="c0">
+<span class="tag">ĐỀ BÀI</span>
+<p class="big dz">Some people believe that young people have the greatest potential to achieve extraordinary success because their minds are more creative and adaptable. Others argue that older people are more likely to succeed due to their experience and wisdom. Discuss both views and give your own opinion. (Write 200 words.)</p>
+<details><summary>Xem nghĩa tiếng Việt (tự đọc tiếng Anh trước nha)</summary>
+Một số người tin rằng người trẻ có tiềm năng lớn nhất để đạt thành công phi thường vì đầu óc họ sáng tạo và dễ thích nghi hơn. Người khác cho rằng người lớn tuổi dễ thành công hơn nhờ kinh nghiệm và sự từng trải. Hãy bàn về cả hai quan điểm và đưa ra ý kiến của em.
+</details>
+</section>
+
+<!-- STEP 1 -->
+<div class="step" id="s1" style="--c:#ff5d73"><b>1</b><h2>Phân tích đề: tìm từ khóa</h2></div>
+<div class="say"><div>Từ khóa trả lời 3 câu hỏi: Đề nói về AI? So sánh ĐIỀU GÌ? Bắt mình LÀM GÌ?</div></div>
+<section class="card" id="kwcard">
+<p><b>Bấm chọn những cụm em nghĩ là từ khóa</b>, rồi bấm "Kiểm tra".</p>
+<div class="kws" id="kws"></div>
+<button type="button" class="btn small" id="kwbtn">Kiểm tra từ khóa</button>
+<span id="kwres" style="font-weight:800;margin-left:8px"></span>
+<div class="explain" id="explain">
+<div class="grid3">
+<div class="mini-card" style="--bg:#fff3c4"><h4>Chủ đề</h4><p>Tuổi tác và thành công: <b>young people</b> so với <b>older people</b>.</p></div>
+<div class="mini-card" style="--bg:#e3f6ff"><h4>Lý do mỗi bên</h4><p>Trẻ: <b>creative, adaptable</b>.<br>Lớn tuổi: <b>experience, wisdom</b>.</p></div>
+<div class="mini-card" style="--bg:#ffe3ea"><h4>Yêu cầu</h4><p><b>Discuss both views</b> (bàn cả 2 bên) + <b>your own opinion</b> (ý kiến của em).</p></div>
+</div>
+<p style="margin-top:10px">Thiếu 1 trong 3 việc (bên trẻ, bên lớn tuổi, ý kiến của em) là bài bị <b>lạc yêu cầu đề</b>.</p>
+</div>
+</section>
+
+<!-- STEP 2 -->
+<div class="step" id="s2" style="--c:#ff9a2e"><b>2</b><h2>Paraphrase: nói lại đề bằng lời của em</h2></div>
+<section class="card vz" id="c2">
+<p class="dz">Câu đầu tiên của mở bài là <b>paraphrase đề bài</b>: giữ nguyên ý, đổi cách nói. Không chép lại đề.</p>
+<div class="grid3">
+<div class="mini-card" style="--bg:#fff3c4"><h4>Cách 1: Từ đồng nghĩa</h4><p>success → achievement</p></div>
+<div class="mini-card" style="--bg:#e3f6ff"><h4>Cách 2: Đổi loại từ</h4><p>succeed (v) → success (n)<br>creative (adj) → creativity (n)</p></div>
+<div class="mini-card" style="--bg:#e8f8df"><h4>Cách 3: Đổi cấu trúc</h4><p>Some people believe that… → It is often believed that…</p></div>
+</div>
+<div class="eg" style="margin-top:11px"><b>Ví dụ với một đề KHÁC:</b><br>Đề: <i>Some people think online learning is more effective than classroom learning.</i><br>Paraphrase: <i>It is often argued that studying on the Internet brings better results than attending traditional lessons.</i></div>
+<div class="tbl"><table>
+<tr><th>Từ trong đề</th><th>Có thể đổi thành</th></tr>
+<tr><td>young people</td><td>the young, the younger generation, young adults</td></tr>
+<tr><td>older people</td><td>older individuals, more mature people, older generations</td></tr>
+<tr><td>believe / argue</td><td>claim, hold the view that, maintain</td></tr>
+<tr><td>extraordinary success</td><td>remarkable achievements, outstanding success</td></tr>
+<tr><td>creative / adaptable</td><td>innovative, imaginative / flexible</td></tr>
+<tr><td>experience / wisdom</td><td>practical knowledge / good judgement, insight</td></tr>
+</table></div>
+<p><b>Đến lượt em:</b> paraphrase hai quan điểm của đề (1–2 câu).</p>
+<textarea data-k="pp" placeholder="People have different opinions about whether..." spellcheck="false" aria-label="Câu paraphrase"></textarea>
+</section>
+
+<!-- STEP 3 -->
+<div class="step" id="s3" style="--c:#8d6bff"><b>3</b><h2>Brainstorm: tìm ý cho cả hai bên</h2></div>
+<div class="say"><div>Công thức: <b>Ý chính</b> → <b>Vì sao?</b> → <b>Ví dụ</b>. Ghi ngắn gọn thôi, chưa cần viết câu hoàn chỉnh. Em có thể lấy ý từ bài nghe, bài đọc hôm nay.</div></div>
+<section class="card vz" id="c3">
+<div class="eg dz"><b>Ví dụ cách triển khai 1 ý (đề học online):</b> Ý chính: flexible schedule → Vì sao: students can study anytime → Ví dụ: a student who plays sports can watch lessons at night.</div>
+<div class="grid2">
+<div class="side" style="--bg:#fff3c4">
+<h3>Bên A: Người trẻ</h3>
+<p class="dz" style="font-size:14px;margin:4px 0">Tự hỏi: Người trẻ giỏi gì hơn? Họ dám làm gì? Công nghệ giúp họ ra sao?</p>
+<label for="y1">Idea 1 (ý + vì sao)</label><textarea id="y1" data-k="y1" spellcheck="false"></textarea>
+<label for="ye1">Example 1</label><textarea id="ye1" data-k="ye1" spellcheck="false"></textarea>
+<label for="y2">Idea 2 (ý + vì sao)</label><textarea id="y2" data-k="y2" spellcheck="false"></textarea>
+<label for="ye2">Example 2</label><textarea id="ye2" data-k="ye2" spellcheck="false"></textarea>
+<details><summary>Bí ý? Mở gợi ý</summary><ul>
+<li>new ideas · quick to learn technology · willing to take risks · more energy and time</li>
+<li>Mark Zuckerberg launched Facebook at 19.</li>
+<li>Malala Yousafzai won the Nobel Peace Prize at 17.</li>
+</ul></details>
+</div>
+<div class="side" style="--bg:#e3f6ff">
+<h3>Bên B: Người lớn tuổi</h3>
+<p class="dz" style="font-size:14px;margin:4px 0">Tự hỏi: Sống lâu hơn thì có gì? Họ tránh được sai lầm nào? Họ quen biết ai?</p>
+<label for="o1">Idea 1 (ý + vì sao)</label><textarea id="o1" data-k="o1" spellcheck="false"></textarea>
+<label for="oe1">Example 1</label><textarea id="oe1" data-k="oe1" spellcheck="false"></textarea>
+<label for="o2">Idea 2 (ý + vì sao)</label><textarea id="o2" data-k="o2" spellcheck="false"></textarea>
+<label for="oe2">Example 2</label><textarea id="oe2" data-k="oe2" spellcheck="false"></textarea>
+<details><summary>Bí ý? Mở gợi ý</summary><ul>
+<li>learn from past mistakes · make wiser decisions · deep expertise · money and relationships</li>
+<li>Ray Kroc was 52 when he began building the McDonald's chain.</li>
+<li>John Goodenough won the Nobel Prize in Chemistry at 97.</li>
+</ul></details>
+</div>
+</div>
+</section>
+
+<!-- STEP 4 -->
+<div class="step" id="s4" style="--c:#2fa4e8"><b>4</b><h2>Chọn ý kiến và viết Thesis Statement</h2></div>
+<section class="card vz" id="c4">
+<p class="dz"><b>Thesis statement</b> là 1 câu nói rõ ý kiến của em, đặt ở cuối mở bài. Không có đáp án đúng sai, em chọn bên nào mà em có nhiều lý lẽ hơn.</p>
+<div class="choices" role="radiogroup" aria-label="Ý kiến của em">
+<label><input type="radio" name="stance" value="young">Nghiêng về người trẻ</label>
+<label><input type="radio" name="stance" value="old">Nghiêng về người lớn tuổi</label>
+<label><input type="radio" name="stance" value="both">Cần cả hai</label>
+</div>
+<p><span class="phr">While it is true that …, I believe that …</span> <span class="phr">Although …, I am convinced that …</span> <span class="phr">From my perspective, success depends on both … and …</span></p>
+<textarea data-k="thesis" placeholder="Thesis statement của em..." spellcheck="false" aria-label="Thesis statement"></textarea>
+</section>
+
+<!-- STEP 5 -->
+<div class="step" id="s5" style="--c:#2faa55"><b>5</b><h2>Từ vựng và cụm nối</h2></div>
+<section class="card vz" id="c5">
+<p>Chọn <b>ít nhất 4 cụm</b> trong bảng để dùng trong bài.</p>
+<div class="grid2">
+<div class="tbl"><table id="v1"><tr><th>Nói về người trẻ</th><th>Nghĩa</th></tr></table></div>
+<div class="tbl"><table id="v2"><tr><th>Nói về người lớn tuổi</th><th>Nghĩa</th></tr></table></div>
+</div>
+<h3>Cụm nối (linking phrases)</h3>
+<p class="dz"><b>Giới thiệu quan điểm:</b><br><span class="phr">Proponents of this view argue that…</span> <span class="phr">On the other hand, it is often claimed that…</span></p>
+<p class="dz"><b>Đưa ví dụ:</b><br><span class="phr">A compelling example of this is…</span> <span class="phr">This can be clearly seen in…</span></p>
+<p class="dz"><b>Tương phản:</b><br><span class="phr">Nevertheless, …</span> <span class="phr">While it is undeniable that…, one must also consider…</span></p>
+<p class="dz"><b>Nêu ý kiến:</b><br><span class="phr">From my perspective, …</span> <span class="phr">Weighing both arguments, I am convinced that…</span></p>
+</section>
+
+<!-- STEP 6 -->
+<div class="step" id="s6" style="--c:#ff5d73"><b>6</b><h2>Viết bài văn 4 đoạn</h2></div>
+<div class="say"><div>Đây là BÀI VĂN, không phải một đoạn văn. Mỗi khung là một đoạn riêng. Quan điểm em đồng tình thì để ở Thân bài 2 nha.</div></div>
+<section class="card" id="recapcard">
+<details><summary>Xem lại dàn ý của em (mở ra khi đang viết)</summary><div class="recap" id="recap"></div></details>
+</section>
+
+<section class="card para vz" id="c61" style="--c:#ffb300">
+<h3>Đoạn 1: Introduction (35–45 từ)</h3>
+<p class="job">Câu 1: paraphrase đề (Bước 2). Câu 2: thesis statement (Bước 4). Chưa đưa ví dụ.</p>
+<p class="frames">People have different views about whether … or … · While some believe that …, others argue that … · In my opinion, …</p>
+<textarea class="essay" data-k="p1" spellcheck="false" aria-label="Introduction" placeholder="Introduction..."></textarea>
+<div class="pc" id="pc1"></div>
+</section>
+
+<section class="card para vz" id="c62" style="--c:#8d6bff">
+<h3>Đoạn 2: Body 1, quan điểm em ít đồng tình hơn (70–80 từ)</h3>
+<p class="job">Câu chủ đề (bên này nghĩ gì) → Giải thích vì sao → Ví dụ → Câu chốt. Nếu em chọn "Cần cả hai" thì đoạn này viết về người trẻ.</p>
+<p class="frames">On the one hand, there are good reasons why … · Proponents of this view argue that … · This is because … · A compelling example of this is …</p>
+<textarea class="essay" data-k="p2" spellcheck="false" aria-label="Body 1" placeholder="Body paragraph 1..."></textarea>
+<div class="pc" id="pc2"></div>
+</section>
+
+<section class="card para vz" id="c63" style="--c:#2fa4e8">
+<h3>Đoạn 3: Body 2, quan điểm em đồng tình (70–80 từ)</h3>
+<p class="job">Bắt đầu bằng cụm tương phản để chuyển bên → Giải thích → Ví dụ → Nói vì sao em thấy bên này thuyết phục. Nếu em chọn "Cần cả hai" thì đoạn này viết về người lớn tuổi.</p>
+<p class="frames">On the other hand, it is often claimed that … · This can be clearly seen in … · I find this argument more convincing because …</p>
+<textarea class="essay" data-k="p3" spellcheck="false" aria-label="Body 2" placeholder="Body paragraph 2..."></textarea>
+<div class="pc" id="pc3"></div>
+</section>
+
+<section class="card para vz" id="c64" style="--c:#2faa55">
+<h3>Đoạn 4: Conclusion (30–40 từ)</h3>
+<p class="job">Tóm lại 2 bên và nhắc lại ý kiến bằng từ ngữ khác. KHÔNG thêm ý mới hay ví dụ mới.</p>
+<p class="frames">In conclusion, although …, I believe that … · Weighing both arguments, I am convinced that …</p>
+<textarea class="essay" data-k="p4" spellcheck="false" aria-label="Conclusion" placeholder="Conclusion..."></textarea>
+<div class="pc" id="pc4"></div>
+</section>
+
+<section class="card total" id="total" aria-live="polite">
+<div class="row"><span>Tổng số từ: <b id="wn">0</b> / 200–250</span><span id="ws"></span></div>
+<div class="wtrack"><div class="wfill" id="wfill"></div></div>
+</section>
+
+<!-- STEP 7 -->
+<div class="step" id="s7" style="--c:#ff9a2e"><b>7</b><h2>Tự kiểm tra và nộp bài</h2></div>
+<section class="card">
+<div class="checks">
+<label><input type="checkbox" data-k="ck1">Bài có đủ 4 đoạn và đã bàn về cả hai quan điểm.</label>
+<label><input type="checkbox" data-k="ck2">Mở bài đã paraphrase, không chép lại đề.</label>
+<label><input type="checkbox" data-k="ck3">Ý kiến ở mở bài và kết bài giống nhau.</label>
+<label><input type="checkbox" data-k="ck4">Mỗi đoạn thân bài có ít nhất 1 ví dụ và cụm nối.</label>
+<label><input type="checkbox" data-k="ck5">Đã soát thì của động từ, chia chủ ngữ số ít/số nhiều, mạo từ, dấu câu.</label>
+</div>
+</section>
+
+<section class="card">
+<h3>Từ vựng em đã gạch chân</h3>
+<div id="vlist"></div>
+</section>
+
+<section class="card">
+<h3>Nhắn cho chị</h3>
+<div class="checks" style="margin-bottom:10px"><label><input type="checkbox" data-k="fb">Em muốn chị chữa thật kỹ bài này.</label></div>
+<textarea data-k="note" placeholder="Em chưa hiểu phần nào, muốn luyện thêm gì... (không bắt buộc)" aria-label="Lời nhắn"></textarea>
+</section>
+
+<section class="card score" id="score" aria-live="polite"></section>
+</main>
+
+<div class="foot"><button type="button" class="btn" id="submit">Nộp bài</button></div>
+<div class="status" id="status"></div>
+<div class="toast" id="toast"></div>
+<button type="button" class="hl" id="hlbtn">Gạch chân từ này</button>
+<div class="dtip" id="dtip" role="tooltip"></div>
+<div class="modal" id="modal"><div class="mbox">
+<h3 id="mt"></h3><p id="mtxt"></p><div class="mlist" id="mlist"></div>
+<div class="mact"><button type="button" class="btn alt" id="mback">Quay lại</button><button type="button" class="btn" id="mok">Vẫn nộp bài</button></div>
+</div></div>
+
+<script>
+(function(){
+"use strict";
+var MIN=200,MAX=250,PMIN=20;
+var MAIL="minhnguyena2k29@gmail.com";
+var SUBJ="[BTVN ANC2 Writing B59]";
+var P="anc2_b59_essay_";
+var K={st:P+"state",bk:P+"state_bk",hi:P+"hist",nm:P+"name",sd:P+"snd",pq:P+"queue"};
+var TAB=Math.random().toString(36).slice(2,8);
+var PNAME=["Introduction","Body 1","Body 2","Conclusion"],PK=["p1","p2","p3","p4"];
+
+/* keyword chunks: 1 = keyword, 0 = not, 2 = either way */
+var KW=[["Some people",0],["believe that",0],["young people",1],["have the",0],["greatest potential",1],["to achieve",0],["extraordinary success",1],["because their minds",0],["creative",1],["adaptable",1],["Others argue that",0],["older people",1],["are more likely to succeed",2],["due to their",0],["experience",1],["wisdom",1],["Discuss both views",1],["and give",0],["your own opinion",1]];
+
+var V1=[["innovative ideas","/ˈɪnəveɪtɪv aɪˈdɪəz/","ý tưởng đổi mới"],["think outside the box","/θɪŋk ˌaʊtˈsaɪd ðə bɒks/","nghĩ khác lối mòn"],["take risks","/teɪk rɪsks/","chấp nhận rủi ro"],["adapt to new technology","/əˈdæpt tə njuː tekˈnɒlədʒi/","thích nghi với công nghệ mới"],["a fresh perspective","/ə freʃ pəˈspektɪv/","góc nhìn mới mẻ"],["a quick learner","/ə kwɪk ˈlɜːnə/","người học nhanh"]];
+var V2=[["a wealth of experience","/ə welθ əv ɪkˈspɪəriəns/","vốn kinh nghiệm phong phú"],["make wise decisions","/meɪk waɪz dɪˈsɪʒnz/","đưa ra quyết định sáng suốt"],["learn from past mistakes","/lɜːn frəm pɑːst mɪˈsteɪks/","rút kinh nghiệm từ sai lầm cũ"],["expertise","/ˌekspɜːˈtiːz/","chuyên môn sâu"],["a professional network","/ə prəˈfeʃənl ˈnetwɜːk/","mạng lưới quan hệ công việc"],["financial stability","/faɪˈnænʃl stəˈbɪləti/","sự ổn định tài chính"]];
+
+var DICT=[
+["potential","potential","n, adj","/pəˈtenʃl/","tiềm năng",["have the potential to V: có tiềm năng làm gì","potential (adj): tiềm tàng"]],
+["extraordinary","extraordinary","adj","/ɪkˈstrɔːdnri/","phi thường, đặc biệt",["≈ remarkable, outstanding","↔ ordinary: bình thường"]],
+["success|succeed","success","n","/səkˈses/","sự thành công",["succeed (v) in V-ing: thành công trong việc gì","successful (adj): thành công"]],
+["creative","creative","adj","/kriˈeɪtɪv/","sáng tạo",["creativity (n): sự sáng tạo","create (v): tạo ra"]],
+["adaptable","adaptable","adj","/əˈdæptəbl/","dễ thích nghi",["adapt to sth (v): thích nghi với","adaptability (n): khả năng thích nghi"]],
+["argue|argued","argue","v","/ˈɑːɡjuː/","lập luận, cho rằng",["argue that + mệnh đề","argument (n): lập luận"]],
+["experience","experience","n, v","/ɪkˈspɪəriəns/","kinh nghiệm",["experience (không đếm được): kinh nghiệm","an experience (đếm được): một trải nghiệm","experienced (adj): giàu kinh nghiệm"]],
+["wisdom","wisdom","n","/ˈwɪzdəm/","sự khôn ngoan, từng trải",["wise (adj): khôn ngoan","wisely (adv)"]],
+["discuss","discuss","v","/dɪˈskʌs/","bàn luận",["discuss sth (không dùng discuss about)","discussion (n)"]],
+["views|view","view","n","/vjuː/","quan điểm",["in my view: theo tôi","hold the view that: giữ quan điểm rằng"]],
+["opinion|opinions","opinion","n","/əˈpɪnjən/","ý kiến",["in my opinion: theo ý tôi"]],
+["paraphrase","paraphrase","v, n","/ˈpærəfreɪz/","diễn đạt lại bằng lời khác",["paraphrase the question: diễn đạt lại đề"]],
+["thesis statement","thesis statement","n","/ˈθiːsɪs ˌsteɪtmənt/","câu luận đề, nêu ý chính của cả bài",["thường đặt ở cuối mở bài"]],
+["proponents","proponent","n","/prəˈpəʊnənt/","người ủng hộ",["a proponent of sth","↔ opponent: người phản đối"]],
+["compelling","compelling","adj","/kəmˈpelɪŋ/","thuyết phục",["a compelling example / argument"]],
+["undeniable","undeniable","adj","/ˌʌndɪˈnaɪəbl/","không thể phủ nhận",["deny (v): phủ nhận"]],
+["Nevertheless","nevertheless","adv","/ˌnevəðəˈles/","tuy nhiên",["≈ however, nonetheless"]],
+["perspective","perspective","n","/pəˈspektɪv/","góc nhìn",["from my perspective: theo góc nhìn của tôi"]],
+["convinced","convinced","adj","/kənˈvɪnst/","tin chắc",["convince (v): thuyết phục","convincing (adj): có sức thuyết phục"]],
+["consider","consider","v","/kənˈsɪdə/","cân nhắc, xem xét",["consider V-ing: cân nhắc làm gì"]],
+["flexible","flexible","adj","/ˈfleksəbl/","linh hoạt",["flexibility (n)"]]
+];
+var DMAP={},DRE;
+(function(){
+var fs=[];
+DICT.forEach(function(d,i){d[0].split("|").forEach(function(f){DMAP[f.toLowerCase()]=i;fs.push(f);});});
+fs.sort(function(a,b){return b.length-a.length;});
+DRE="(^|[^A-Za-z])("+fs.join("|")+")(?![A-Za-z])";
+})();
+
+/* ---------- storage ---------- */
+var mem={},lsOK=true;
+try{localStorage.setItem(P+"t","1");localStorage.removeItem(P+"t");}catch(e){lsOK=false;}
+var store={
+get:function(k){
+var v=null,r;
+try{r=localStorage.getItem(k);if(r)v=JSON.parse(r);}catch(e){}
+if(v==null){try{r=sessionStorage.getItem(k);if(r)v=JSON.parse(r);}catch(e){}}
+if(v==null&&mem[k]!==undefined)v=JSON.parse(mem[k]);
+return v;
+},
+set:function(k,v){
+var s=JSON.stringify(v),ok=false;mem[k]=s;
+try{localStorage.setItem(k,s);ok=true;}catch(e){}
+try{sessionStorage.setItem(k,s);}catch(e){}
+return ok;
+}
+};
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function nkey(s){return String(s||"").toLowerCase().replace(/đ/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+function p2(n){return n<10?"0"+n:""+n;}
+function tm(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+":":"")+p2(m)+":"+p2(s%60);}
+function tmVN(s){return Math.floor(s/60)+" phút "+(s%60)+" giây";}
+function dt(t){var d=new Date(t);return p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()+" "+p2(d.getHours())+":"+p2(d.getMinutes());}
+function wcount(s){var t=String(s||"").trim();return t?t.split(/\s+/).filter(function(w){return /[A-Za-z0-9\u00C0-\u1EF9]/.test(w);}).length:0;}
+
+/* ---------- state ---------- */
+var area=$("exam"),fields=all("[data-k]");
+var ms=0,last=Date.now(),sw=0,away=false,startTs=Date.now(),ticks=0;
+var round=1,subs=0,prevSecs=0,done=false,lastRes=null,dirty=false,vocab=[],vid=0,kw=[],kwChecked=false;
+var soundOn=true,ctx=null,reached=false,sending=false,lastFinish=0,lastWarn=0;
+function secs(){return Math.floor(ms/1000);}
+function fget(e){return e.type==="checkbox"?e.checked:e.value;}
+function fset(e,v){if(e.type==="checkbox")e.checked=!!v;else e.value=v||"";}
+function F(k){var e=document.querySelector('[data-k="'+k+'"]');return e?fget(e):"";}
+function answers(){var a={};fields.forEach(function(e){a[e.getAttribute("data-k")]=fget(e);});a.stance=stance();return a;}
+function stance(){var r=document.querySelector('input[name="stance"]:checked');return r?r.value:"";}
+function stanceText(v){return v==="young"?"Nghiêng về người trẻ":v==="old"?"Nghiêng về người lớn tuổi":v==="both"?"Cần cả hai":"(chưa chọn)";}
+function counts(a){return PK.map(function(k){return wcount(a?a[k]:F(k));});}
+function sum(c){return c.reduce(function(x,y){return x+y;},0);}
+function problems(c){
+var out=[],t=sum(c);
+if(t<MIN)out.push("Cả bài còn thiếu "+(MIN-t)+" từ.");
+if(t>MAX)out.push("Cả bài thừa "+(t-MAX)+" từ.");
+c.forEach(function(n,i){if(n<PMIN)out.push("Đoạn "+PNAME[i]+" cần ít nhất "+PMIN+" từ (đang có "+n+").");});
+return out;
+}
+
+/* ---------- build lists ---------- */
+function fillTable(id,list){
+list.forEach(function(v){
+var tr=$(id).insertRow();
+tr.insertCell().innerHTML='<b>'+esc(v[0])+'</b><button type="button" class="say-btn" data-say="'+esc(v[0])+'">Nghe</button><br><span class="ipa">'+esc(v[1])+'</span>';
+tr.insertCell().textContent=v[2];
+});
+}
+function buildKW(){
+var box=$("kws");box.innerHTML="";
+KW.forEach(function(k,i){
+var b=document.createElement("button");b.type="button";b.className="kw";b.textContent=k[0];
+if(kw.indexOf(i)>-1)b.classList.add("sel");
+b.addEventListener("click",function(){
+var j=kw.indexOf(i);if(j>-1)kw.splice(j,1);else kw.push(i);
+kwChecked=false;buildKW();pop();save();
+});
+if(kwChecked){
+var s=kw.indexOf(i)>-1;
+if(s&&k[1])b.classList.add("ok");else if(s)b.classList.add("bad");else if(k[1]===1)b.classList.add("miss");
+}
+b.disabled=done;box.appendChild(b);
+});
+var total=KW.filter(function(k){return k[1]===1;}).length;
+var hit=kw.filter(function(i){return KW[i][1]===1;}).length;
+$("kwres").textContent=kwChecked?"Em tìm đúng "+hit+"/"+total+" từ khóa. Viền cam là cụm còn thiếu.":"";
+$("explain").classList.toggle("show",kwChecked);
+}
+$("kwbtn").addEventListener("click",function(){
+if(!kw.length){toast("Em chọn vài cụm trước đã nha");return;}
+kwChecked=true;buildKW();ting();save();
+});
+
+/* ---------- speech, sound, toast ---------- */
+function speak(w){
+try{var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}
+catch(e){toast("Thiết bị này chưa hỗ trợ phát âm");}
+}
+function beep(f,d,w){
+if(!soundOn)return;
+try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=ctx||new C();
+var t=ctx.currentTime+(w||0),o=ctx.createOscillator(),g=ctx.createGain();
+o.type="triangle";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.03);}catch(e){}
+}
+function pop(){beep(520,.07);}
+function ting(){beep(988,.12);beep(1319,.18,.1);}
+function oops(){beep(240,.2);beep(180,.25,.15);}
+function fanfare(){[523,659,784,1047,784,1047].forEach(function(f,i){beep(f,.17,i*.12);});}
+var tt;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},2600);}
+$("snd").addEventListener("click",function(){soundOn=!soundOn;this.textContent="Âm thanh: "+(soundOn?"Bật":"Tắt");store.set(K.sd,soundOn?1:0);pop();});
+
+/* ---------- live counters ---------- */
+function autosize(t){t.style.height="auto";t.style.height=Math.max(170,t.scrollHeight+5)+"px";}
+function update(quiet){
+var c=counts(),t=sum(c);
+c.forEach(function(n,i){
+var e=$("pc"+(i+1));e.textContent="Đoạn này: "+n+" từ"+(n&&n<PMIN?" (cần ít nhất "+PMIN+")":"");
+e.className="pc"+(n>=PMIN?" ok":n?" low":"");
+});
+$("wn").textContent=t;
+$("wfill").style.width=Math.min(100,t*100/MAX)+"%";
+$("total").classList.toggle("good",t>=MIN&&t<=MAX);
+$("total").classList.toggle("high",t>MAX);
+$("ws").textContent=t===0?"Bắt đầu viết nào!":t<MIN?"Cần thêm ít nhất "+(MIN-t)+" từ":t<=MAX?"Đạt số từ rồi!":"Thừa "+(t-MAX)+" từ, em bớt đi nha";
+var plan=["pp","y1","y2","o1","o2","thesis"],n=plan.filter(function(k){return String(F(k)).trim();}).length;
+$("fill").style.width=Math.round((n/plan.length*.3+Math.min(1,t/MIN)*.7)*100)+"%";
+$("plabel").textContent="Dàn ý "+n+"/"+plan.length+" ô · Bài viết "+t+" từ (cần "+MIN+"–"+MAX+")";
+if(t>=MIN&&!reached){reached=true;if(!quiet){toast("Đủ số từ rồi, em đọc lại bài trước khi nộp nha");ting();}}
+recap();
+}
+function recap(){
+function g(k){return String(F(k)).trim()||"…";}
+var y="NGƯỜI TRẺ\n• "+g("y1")+" | Ví dụ: "+g("ye1")+"\n• "+g("y2")+" | Ví dụ: "+g("ye2");
+var o="NGƯỜI LỚN TUỔI\n• "+g("o1")+" | Ví dụ: "+g("oe1")+"\n• "+g("o2")+" | Ví dụ: "+g("oe2");
+var young=stance()==="young";
+$("recap").textContent="Paraphrase: "+g("pp")+"\nThesis: "+g("thesis")+"\n\nBody 1: "+(young?o:y)+"\n\nBody 2: "+(young?y:o);
+}
+
+/* ---------- history ---------- */
+function hist(){return store.get(K.hi)||{};}
+function mine(n){return hist()[nkey(n)]||[];}
+function maxRound(n){return mine(n).reduce(function(m,x){return Math.max(m,x.r);},0);}
+function chips(){$("att").textContent=round;$("nsub").textContent=subs;$("timer").textContent=tm(secs());$("sw").textContent=sw;}
+function setBtn(){$("submit").textContent=done?"Làm lại từ đầu":subs?"Nộp lại (lần "+(subs+1)+")":"Nộp bài";}
+
+/* ---------- save and restore ---------- */
+function save(){
+var s={name:$("name").value,ans:answers(),vocab:vocab,vid:vid,kw:kw,kwChecked:kwChecked,ms:ms,sw:sw,startTs:startTs,round:round,subs:subs,prevSecs:prevSecs,done:done,lastRes:lastRes,dirty:dirty,savedAt:Date.now(),tab:TAB};
+var ok=store.set(K.st,s);store.set(K.bk,s);
+var d=new Date();
+$("saved").textContent=ok?p2(d.getHours())+":"+p2(d.getMinutes()):"tạm thời";
+}
+function restore(){
+var s=store.get(K.st),b=store.get(K.bk);
+if(b&&(!s||b.savedAt>s.savedAt))s=b;
+$("name").value=(s&&s.name)||store.get(K.nm)||"";
+if(store.get(K.sd)===0){soundOn=false;$("snd").textContent="Âm thanh: Tắt";}
+if(!s){round=maxRound($("name").value)+1;return;}
+fields.forEach(function(e){fset(e,s.ans[e.getAttribute("data-k")]);});
+all('input[name="stance"]').forEach(function(r){r.checked=r.value===s.ans.stance;});
+vocab=s.vocab||[];vid=s.vid||0;kw=s.kw||[];kwChecked=!!s.kwChecked;ms=s.ms||0;sw=s.sw||0;startTs=s.startTs||Date.now();
+round=s.round||1;subs=s.subs||0;prevSecs=s.prevSecs||0;done=!!s.done;lastRes=s.lastRes;dirty=!!s.dirty;
+}
+function applyLock(){
+fields.concat(all('input[name="stance"]')).forEach(function(e){e.disabled=done;});
+$("name").disabled=subs>0;
+PK.forEach(function(k,i){
+var c=$("c6"+(i+1));c.classList.remove("pass","fail");
+if(done)c.classList.add("pass");
+else if(lastRes&&!dirty&&counts()[i]<PMIN)c.classList.add("fail");
+});
+var t=$("total");t.classList.remove("pass","fail");
+if(done)t.classList.add("pass");else if(lastRes&&!dirty)t.classList.add("fail");
+}
+
+/* ---------- dictionary tooltip ---------- */
+function dictify(){
+all(".vz",area).forEach(function(card){
+var seen={};
+all(".dz",card).forEach(function(box){
+var w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT,null,false),n,list=[];
+while((n=w.nextNode()))list.push(n);
+list.forEach(function(node){
+var s=node.nodeValue,re=new RegExp(DRE,"gi"),m,end=0,frag=null;
+while((m=re.exec(s))){
+var idx=DMAP[m[2].toLowerCase()];
+if(idx===undefined||seen[idx])continue;
+seen[idx]=1;
+var at=m.index+m[1].length,sp=document.createElement("span");
+frag=frag||document.createDocumentFragment();
+frag.appendChild(document.createTextNode(s.slice(end,at)));
+sp.className="dw";sp.setAttribute("data-i",idx);sp.textContent=m[2];frag.appendChild(sp);
+end=at+m[2].length;
+}
+if(frag){frag.appendChild(document.createTextNode(s.slice(end)));node.parentNode.replaceChild(frag,node);}
+});
+});
+});
+}
+var tip=$("dtip"),tipT,tipWord="";
+function hideTip(){clearTimeout(tipT);tip.style.display="none";all(".dw.on").forEach(function(s){s.classList.remove("on");});}
+function showTip(sp){
+var d=DICT[+sp.getAttribute("data-i")];
+hideTip();sp.classList.add("on");tipWord=sp.textContent;
+tip.innerHTML='<div class="dh"><span class="w">'+esc(d[1])+'</span><i>'+esc(d[2])+'</i><button type="button" class="say-btn" data-say="'+esc(tipWord)+'">Nghe</button></div><div class="i">'+esc(d[3])+'</div><b>'+esc(d[4])+'</b><ul style="margin:4px 0 0;padding-left:18px">'+d[5].map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul>';
+tip.style.display="block";
+var r=sp.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth;
+var top=r.top-h-8;if(top<8)top=r.bottom+8;
+tip.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,vw-w-8))+"px";
+tip.style.top=Math.max(8,Math.min(top,innerHeight-h-8))+"px";
+}
+document.addEventListener("mouseover",function(e){
+var t=e.target;if(!t.closest)return;
+var s=t.closest(".dw");if(s)showTip(s);else if(t.closest("#dtip"))clearTimeout(tipT);
+});
+document.addEventListener("mouseout",function(e){
+var t=e.target;if(t.closest&&(t.closest(".dw")||t.closest("#dtip"))){clearTimeout(tipT);tipT=setTimeout(hideTip,250);}
+});
+document.addEventListener("click",function(e){
+var t=e.target;if(!t.closest)return;
+var b=t.closest("[data-say]");if(b){speak(b.getAttribute("data-say"));return;}
+var s=t.closest(".dw");if(s)showTip(s);else if(!t.closest("#dtip"))hideTip();
+});
+addEventListener("scroll",function(){if(tip.style.display==="block")hideTip();},{passive:true});
+
+/* ---------- no copying of the worksheet ---------- */
+function typing(t){return t&&(t.tagName==="TEXTAREA"||t.tagName==="INPUT");}
+document.addEventListener("contextmenu",function(e){e.preventDefault();toast("Chức năng này đã tắt khi làm bài");});
+["copy","cut"].forEach(function(ev){document.addEventListener(ev,function(e){
+if(typing(e.target))return;e.preventDefault();toast("Chức năng sao chép đã tắt khi làm bài");
+});});
+
+/* ---------- underline vocabulary ---------- */
+var hb=$("hlbtn"),pend=null,raf=0;
+function cardOf(n){var e=n&&n.nodeType===1?n:n&&n.parentElement;return e&&e.closest?e.closest("#exam .vz"):null;}
+function hideHl(){hb.style.display="none";pend=null;}
+function updHl(){
+var s=getSelection();
+if(done||!s||s.isCollapsed||!s.rangeCount){hideHl();return;}
+var t=s.toString().trim();
+if(!t||t.length>60){hideHl();return;}
+var r=s.getRangeAt(0),c=cardOf(r.startContainer);
+if(!c||c!==cardOf(r.endContainer)){hideHl();return;}
+var b=r.getBoundingClientRect();
+if(!b.width){hideHl();return;}
+hb.style.display="block";
+hb.style.left=Math.max(8,Math.min(b.left+scrollX,scrollX+document.documentElement.clientWidth-180))+"px";
+hb.style.top=Math.max(8,b.top+scrollY-46)+"px";
+pend={r:r.cloneRange(),t:t,c:c};
+}
+document.addEventListener("selectionchange",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(updHl);});
+hb.addEventListener("pointerdown",function(e){e.preventDefault();});
+hb.addEventListener("mousedown",function(e){e.preventDefault();});
+function wrapRange(r,m){
+var root=r.commonAncestorContainer;if(root.nodeType===3)root=root.parentNode;
+var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,nodes=[],made=0;
+while((n=w.nextNode()))if(r.intersectsNode(n))nodes.push(n);
+var sc=r.startContainer,so=r.startOffset,ec=r.endContainer,eo=r.endOffset;
+nodes.forEach(function(t){
+var s=t===sc?so:0,e=t===ec?eo:t.nodeValue.length,mid=t,sp;
+if(e<=s)return;
+if(e<t.nodeValue.length)t.splitText(e);
+if(s>0)mid=t.splitText(s);
+sp=document.createElement("span");sp.className="mark";sp.setAttribute("data-id",m.id);sp.title="Bấm để bỏ gạch chân";
+mid.parentNode.insertBefore(sp,mid);sp.appendChild(mid);made++;
+});
+return made>0;
+}
+function offOf(c,n,o){var r=document.createRange();r.setStart(c,0);r.setEnd(n,o);return r.toString().length;}
+function posOf(c,pos,isEnd){
+var w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT,null,false),n,acc=0,len;
+while((n=w.nextNode())){len=n.nodeValue.length;if(isEnd?pos<=acc+len:pos<acc+len)return {n:n,o:pos-acc};acc+=len;}
+return null;
+}
+function applyMarks(){
+vocab.forEach(function(m){
+var c=$(m.q),a=c&&posOf(c,m.s,false),b=c&&posOf(c,m.e,true);if(!a||!b)return;
+var r=document.createRange();r.setStart(a.n,a.o);r.setEnd(b.n,b.o);
+if(r.toString().trim()===m.t)wrapRange(r,m);
+});
+}
+hb.addEventListener("click",function(){
+if(!pend)return;
+var r=pend.r,c=pend.c;
+if(r.cloneContents().querySelector("input,textarea,button,.mark")){toast("Em chọn một từ hoặc cụm ngắn thôi nha");hideHl();return;}
+var m={id:++vid,t:pend.t,q:c.id,s:offOf(c,r.startContainer,r.startOffset),e:offOf(c,r.endContainer,r.endOffset)};
+if(wrapRange(r,m)){vocab.push(m);renderV();save();}
+getSelection().removeAllRanges();hideHl();
+});
+function renderV(){
+var box=$("vlist");box.innerHTML="";
+if(!vocab.length){box.innerHTML="<i>Chưa có từ nào. Bôi đen từ em chưa chắc nghĩa để chị chữa buổi sau.</i>";return;}
+vocab.forEach(function(m){
+var c=document.createElement("span"),x=document.createElement("button");
+c.className="vchip";c.textContent=m.t;x.type="button";x.className="vx";x.textContent="×";x.setAttribute("aria-label","Bỏ "+m.t);
+x.addEventListener("click",function(){if(!done)removeMark(m.id);});
+c.appendChild(x);box.appendChild(c);
+});
+}
+function removeMark(id){
+vocab=vocab.filter(function(m){return m.id!==id;});
+all(".mark",area).forEach(function(s){
+if(+s.getAttribute("data-id")!==id)return;
+var p=s.parentNode;while(s.firstChild)p.insertBefore(s.firstChild,s);p.removeChild(s);p.normalize();
+});
+renderV();save();
+}
+area.addEventListener("click",function(e){var s=e.target.closest(".mark");if(s&&!done)removeMark(+s.getAttribute("data-id"));});
+
+/* ---------- timer, leaving, inputs ---------- */
+setInterval(function(){
+var now=Date.now(),d=now-last;last=now;
+if(done||document.hidden)return;
+ms+=d>2500?1000:d;$("timer").textContent=tm(secs());
+if(++ticks%3===0)save();
+},1000);
+function leave(){if(done||away)return;away=true;sw++;$("sw").textContent=sw;save();}
+function back(){away=false;last=Date.now();}
+document.addEventListener("visibilitychange",function(){if(document.hidden)leave();else back();});
+addEventListener("blur",leave);addEventListener("focus",back);
+addEventListener("pagehide",save);addEventListener("beforeunload",save);
+addEventListener("storage",function(e){
+if(e.key!==K.st||!e.newValue)return;
+try{var o=JSON.parse(e.newValue);if(o.tab!==TAB&&Date.now()-lastWarn>20000){lastWarn=Date.now();toast("Bài đang mở ở một tab khác. Em chỉ làm ở một tab thôi nha");}}catch(x){}
+});
+area.addEventListener("input",function(e){
+var t=e.target;
+if(t.id==="name"){store.set(K.nm,t.value);$("namebox").classList.remove("err");if(!subs)round=maxRound(t.value)+1;chips();save();return;}
+if(t.classList.contains("essay")){autosize(t);if(!dirty){dirty=true;applyLock();}}
+update();save();
+});
+area.addEventListener("change",function(e){
+if(e.target.type==="checkbox"||e.target.type==="radio"){pop();update();save();}
+});
+
+/* ---------- modal ---------- */
+var modalFn=null;
+function ask(title,text,list,ok,fn){
+$("mt").textContent=title;$("mtxt").textContent=text;
+$("mlist").style.display=list?"block":"none";$("mlist").innerHTML=list;
+$("mok").textContent=ok;modalFn=fn;$("modal").style.display="flex";
+}
+function closeModal(){$("modal").style.display="none";}
+$("mback").addEventListener("click",closeModal);
+$("mok").addEventListener("click",function(){closeModal();if(modalFn)modalFn();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+
+/* ---------- report ---------- */
+function body(e){
+var a=e.ans,o=[];
+o.push("Học sinh: "+e.name);
+o.push("Lần làm: "+e.r+", nộp lần "+e.s);
+o.push("Đề: Buổi 59, Argumentative essay (young vs older people and success), "+MIN+"-"+MAX+" từ");
+o.push("Kết quả số từ: "+(e.ok?"ĐẠT":"CHƯA ĐẠT")+" ("+e.wc+" từ)");
+o.push("Số từ từng đoạn: "+counts(a).map(function(n,i){return PNAME[i]+" "+n;}).join(", "));
+o.push("Thời gian làm bài: "+tmVN(e.secs));
+o.push("Thời gian làm thêm kể từ lần nộp trước: "+tmVN(Math.max(0,e.secs-e.prev)));
+o.push("Tổng thời gian từ lúc mở bài đến lúc nộp: "+tmVN(Math.max(0,Math.round((e.ts-e.start)/1000))));
+o.push("Nộp lúc: "+dt(e.ts));
+o.push("Số lần rời khỏi trang: "+e.sw);
+o.push("","===== BÀI VIẾT =====");
+PK.forEach(function(k,i){o.push("["+PNAME[i]+"]",String(a[k]).trim()||"(chưa viết)","");});
+o.push("===== DÀN Ý CỦA HỌC SINH =====");
+o.push("Từ khóa: tìm đúng "+e.kw+(e.kwSel?" (đã chọn: "+e.kwSel+")":""));
+o.push("Paraphrase: "+(a.pp||"(trống)"));
+o.push("Người trẻ 1: "+(a.y1||"(trống)")+" | VD: "+(a.ye1||"(trống)"));
+o.push("Người trẻ 2: "+(a.y2||"(trống)")+" | VD: "+(a.ye2||"(trống)"));
+o.push("Người lớn tuổi 1: "+(a.o1||"(trống)")+" | VD: "+(a.oe1||"(trống)"));
+o.push("Người lớn tuổi 2: "+(a.o2||"(trống)")+" | VD: "+(a.oe2||"(trống)"));
+o.push("Ý kiến: "+stanceText(a.stance));
+o.push("Thesis: "+(a.thesis||"(trống)"));
+o.push("Tự kiểm tra: đã tích "+["ck1","ck2","ck3","ck4","ck5"].filter(function(k){return a[k];}).length+"/5 mục");
+o.push("","Muốn chị chữa kỹ: "+(a.fb?"CÓ":"không"));
+o.push("Từ vựng gạch chân: "+(e.vocab||"(không có)"));
+o.push("Nhắn thêm: "+(String(a.note).trim()||"(không có)"));
+return o.join("\n");
+}
+
+/* ---------- result panel ---------- */
+function showScore(){
+var B=$("score"),list=mine($("name").value),e=null;
+list.forEach(function(x){if(x.r===round&&x.s===subs)e=x;});
+if(!e){B.style.display="none";return;}
+var rows=list.slice().reverse().map(function(x){return "<tr><td>"+x.r+"</td><td>"+x.s+"</td><td>"+x.wc+"</td><td>"+(x.ok?"Đạt":"Chưa đạt")+"</td><td>"+tmVN(x.secs)+"</td><td>"+dt(x.ts)+"</td></tr>";}).join("");
+var pr=problems(counts(e.ans));
+B.innerHTML='<h3>Kết quả lần nộp '+e.s+'</h3><div class="big">'+e.wc+' từ: '+(e.ok?"ĐẠT":"CHƯA ĐẠT")+'</div>'
++'<p>Thời gian làm bài: '+tmVN(e.secs)+'.</p>'
++(e.ok?'<p>Giỏi lắm! Đồng hồ đã dừng, bài đã được khóa và gửi cho chị để nhận xét nội dung.</p>':'<ul>'+pr.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul><p>Em sửa bài ở Bước 6 rồi bấm "Nộp lại" nha.</p>')
++'<div class="tbl"><table><tr><th>Lần làm</th><th>Lần nộp</th><th>Số từ</th><th>Kết quả</th><th>Thời gian</th><th>Nộp lúc</th></tr>'+rows+'</table></div>'
++'<button type="button" class="btn alt small" id="dl">Tải bài làm về máy</button> <button type="button" class="btn alt small" id="redo">Làm lại từ đầu</button>';
+B.style.display="block";
+$("dl").addEventListener("click",function(){
+var a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob(["\ufeff"+body(e)],{type:"text/plain;charset=utf-8"}));
+a.download="bai-lam-"+nkey(e.name).replace(/ /g,"-")+"-lan"+e.r+"-nop"+e.s+".txt";
+document.body.appendChild(a);a.click();a.remove();
+});
+$("redo").addEventListener("click",askRetake);
+}
+
+/* ---------- submit ---------- */
+function finish(){
+var now=Date.now();if(now-lastFinish<1500)return;lastFinish=now;
+var name=$("name").value.trim(),a=answers(),c=counts(a),ok=!problems(c).length;
+subs++;
+var keys=KW.filter(function(k){return k[1]===1;}).length,hit=kw.filter(function(i){return KW[i][1]===1;}).length;
+var e={name:name,r:round,s:subs,ok:ok,wc:sum(c),secs:secs(),prev:prevSecs,ts:now,start:startTs,sw:sw,ans:a,
+kw:hit+"/"+keys,kwSel:kw.map(function(i){return KW[i][0];}).join(", "),vocab:vocab.map(function(m){return m.t;}).join(", ")};
+var H=hist(),key=nkey(name);H[key]=H[key]||[];H[key].push(e);store.set(K.hi,H);
+done=ok;lastRes={ok:ok};dirty=false;prevSecs=secs();
+applyLock();buildKW();showScore();setBtn();chips();
+var q=store.get(K.pq)||[];
+q.push({id:e.r+"-"+e.s+"-"+e.ts,
+subject:SUBJ+" "+name+" | Lần "+e.r+", nộp lần "+e.s+" | "+e.wc+" từ | "+tm(e.secs),
+fields:{name:name,attempt:"Lần "+e.r+", nộp lần "+e.s,word_count:e.wc,time_spent:tmVN(e.secs),answers:body(e)}});
+store.set(K.pq,q);save();flush();
+if(ok)fanfare();else oops();
+setTimeout(function(){$("score").scrollIntoView({block:"start"});},100);
+}
+$("submit").addEventListener("click",function(){
+if(done){askRetake();return;}
+var n=$("name");
+if(!n.value.trim()){$("namebox").classList.add("err");$("namebox").scrollIntoView({block:"center"});n.focus({preventScroll:true});return;}
+if(!sum(counts())){toast("Em chưa viết bài ở Bước 6 mà");$("s6").scrollIntoView();return;}
+var miss=[];
+if(!String(F("pp")).trim())miss.push("Bước 2: câu paraphrase");
+if(!["y1","y2","o1","o2"].every(function(k){return String(F(k)).trim();}))miss.push("Bước 3: còn ô ý tưởng trống");
+if(!stance()||!String(F("thesis")).trim())miss.push("Bước 4: ý kiến và thesis statement");
+counts().forEach(function(v,i){if(!v)miss.push("Bước 6: đoạn "+PNAME[i]+" chưa viết");});
+if(subs&&!dirty)miss.push("Em chưa sửa bài viết so với lần nộp trước");
+if(miss.length)ask("Em kiểm tra lại nha","Còn mấy chỗ này:",miss.map(esc).join("<br>"),"Vẫn nộp bài",finish);
+else finish();
+});
+function askRetake(){
+ask("Làm lại từ đầu?","Bài đang làm sẽ được xóa trên trang. Các lần đã nộp vẫn còn trong lịch sử.","","Làm lại",retake);
+}
+function retake(){
+fields.forEach(function(e){fset(e,"");});
+all('input[name="stance"]').forEach(function(r){r.checked=false;});
+all(".essay").forEach(function(t){t.style.height="";});
+vocab.slice().forEach(function(m){removeMark(m.id);});
+kw=[];kwChecked=false;done=false;lastRes=null;dirty=false;subs=0;prevSecs=0;ms=0;sw=0;away=false;reached=false;
+startTs=last=Date.now();lastFinish=0;round=maxRound($("name").value)+1;
+$("score").style.display="none";
+applyLock();buildKW();renderV();update(true);chips();setBtn();save();scrollTo(0,0);
+}
+
+/* ---------- email to teacher ---------- */
+function setStatus(m,c,retry){
+var s=$("status");s.className="status "+(c||"");s.textContent=m;s.style.display="block";
+if(retry){var b=document.createElement("button");b.type="button";b.className="say-btn";b.textContent="Gửi lại";b.addEventListener("click",flush);s.appendChild(b);}
+if(c==="good")setTimeout(function(){s.style.display="none";},7000);
+}
+function flush(){
+var q=store.get(K.pq)||[];
+if(!q.length||sending)return;
+sending=true;setStatus("Đang gửi bài cho chị...");
+var p=q[0],b={_subject:p.subject,_captcha:"false"},k;
+for(k in p.fields)b[k]=p.fields[k];
+fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(b)})
+.then(function(x){return x.json();})
+.then(function(d){
+if(!d||String(d.success)==="false")throw new Error("fail");
+var rest=(store.get(K.pq)||[]).filter(function(x){return x.id!==p.id;});
+store.set(K.pq,rest);sending=false;
+if(rest.length)flush();else setStatus("Bài đã được gửi cho chị.","good");
+}).catch(function(){sending=false;setStatus("Chưa gửi được bài. Em kiểm tra mạng rồi bấm gửi lại nha.","badc",true);});
+}
+addEventListener("online",flush);
+
+/* ---------- init ---------- */
+fillTable("v1",V1);fillTable("v2",V2);
+dictify();restore();buildKW();applyMarks();renderV();
+reached=sum(counts())>=MIN;
+update(true);applyLock();chips();setBtn();
+all(".essay").forEach(function(t){if(t.value)autosize(t);});
+if(subs)showScore();
+if(!lsOK)setTimeout(function(){toast("Trình duyệt đang chặn lưu bài. Em đừng tắt trang khi chưa nộp nha");},1200);
+flush();save();
+})();
+</script>
+</body>
+</html>
